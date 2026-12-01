@@ -50,8 +50,8 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
                 <Image
                   src={`${assetBase}${shot.src}`}
                   alt={shot.alt}
-                  width={390}
-                  height={844}
+                  width={shot.width ?? 390}
+                  height={shot.height ?? 844}
                   className="h-auto w-full"
                 />
                 <figcaption className="border-t border-neutral-200 px-3 py-2 text-sm text-neutral-600">
