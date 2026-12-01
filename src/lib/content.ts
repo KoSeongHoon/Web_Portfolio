@@ -9,6 +9,8 @@ export type Shot = {
   src: string;
   alt: string;
   caption: string;
+  width?: number;
+  height?: number;
 };
 
 export type Commit = {
@@ -99,7 +101,7 @@ export const studies: CaseStudy[] = [
       "마트 전단지를 올리면 품목별 소매가를 도매 시세와 비교하는 서비스입니다. 저는 화면과 안드로이드 패키징을 맡았습니다.",
     period: "2026년 3월–11월",
     role: "프론트엔드, 안드로이드 패키징",
-    stack: ["React", "TypeScript", "Vite", "Chart.js", "Cordova"],
+    stack: ["TypeScript", "Vite", "Chart.js", "Cordova"],
     productStack: ["Spring Boot", "PostgreSQL", "KAMIS", "Gemini"],
     problem: [
       "전단지의 소매가가 도매 시세보다 얼마나 높은지, 품목마다 바로 보기 어렵습니다. 팀은 전단지 사진에서 품목과 가격을 읽고, 도매가와 나란히 보여 주는 서비스를 만들었습니다.",
@@ -109,11 +111,40 @@ export const studies: CaseStudy[] = [
       "서버, 데이터베이스, 전단지 인식은 다른 팀원이 맡았습니다. 아래에 적은 화면과 패키징만 제 커밋으로 master에 올라가 있습니다.",
     ],
     roleDetail: [
-      "상세 페이지를 만들어 도매가와 소매가 비교 그래프, API 연결, 1주일·1개월·3개월·6개월 조회를 넣었습니다. 분석 결과 화면의 UI도 이어서 맞췄습니다.",
+      "상세 페이지를 만들어 도매가와 소매가 비교 그래프와 API 연결을 넣었습니다. 지금 서비스의 가격 추이는 1개월, 3개월, 6개월로 바꿔 볼 수 있습니다. 분석 결과 화면의 UI도 이어서 맞췄습니다.",
       "모바일에서 그래프가 보이도록 조정한 뒤, 분석·추이 화면을 frontend-vanilla로 옮기고 TypeScript로 바꿨습니다. 홈의 카메라·파일 화면도 그때 같이 넘어갔습니다.",
       "Cordova로 안드로이드 패키징을 반복해서 맞췄고, 지도 페이지에서는 UI 정렬과 검색을 맡았습니다. 지도 페이지를 처음 만든 커밋은 제 것이 아닙니다.",
     ],
-    shots: [],
+    shots: [
+      {
+        src: "/gapcheck/home.jpg",
+        alt: "GapCheck 첫 화면. 전단지 사진을 끌어다 놓거나 카메라로 찍어 가격 분석을 시작한다.",
+        caption: "전단지 올리기",
+        width: 1280,
+        height: 900,
+      },
+      {
+        src: "/gapcheck/analysis.jpg",
+        alt: "이마트 성남점 전단지 분석 결과. 감귤, 쌀, 파, 감자의 소매가와 도매가, 차이를 보여 준다.",
+        caption: "분석 결과",
+        width: 1280,
+        height: 1173,
+      },
+      {
+        src: "/gapcheck/trend.jpg",
+        alt: "감자 수미 가격 상세. 전단지 소매가 4,000원, KAMIS 도매가 1,800원, 6개월 가격 추이 그래프.",
+        caption: "가격 추이",
+        width: 1280,
+        height: 947,
+      },
+      {
+        src: "/gapcheck/map.jpg",
+        alt: "성남 마트 지도. 전단지 있는 마트가 파란 핀으로 표시되고, 아래에서 마트 이름으로 검색한다.",
+        caption: "마트 지도",
+        width: 1280,
+        height: 810,
+      },
+    ],
     commits: [
       { date: "2026-04-05", message: "고성훈 상세 페이지 구현", sha: "6c6cb39ddf" },
       { date: "2026-04-12", message: "상세 페이지 API호출 테스트", sha: "7c4d2cf81f" },
@@ -185,6 +216,10 @@ export const studies: CaseStudy[] = [
       },
     ],
     links: [
+      {
+        label: "서비스",
+        href: "https://d3qk6hwk9w5kdq.cloudfront.net",
+      },
       {
         label: "팀 저장소",
         href: gapcheckRepo,
