@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko" className={`${sans.className} h-full`}>
-      <body className="flex min-h-full flex-col bg-white text-neutral-950 antialiased">
+      <body className="flex min-h-full flex-col bg-stone-100 text-stone-950 antialiased">
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
