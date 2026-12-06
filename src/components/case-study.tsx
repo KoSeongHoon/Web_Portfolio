@@ -5,30 +5,48 @@ import type { CaseStudy } from "@/lib/content";
 
 const assetBase = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
+const pageTheme = {
+  planner: {
+    banner: "from-orange-200 via-amber-100 to-rose-100",
+    eyebrow: "text-orange-800",
+    mark: "bg-orange-500",
+    caption: "bg-orange-50 text-orange-900",
+  },
+  gapcheck: {
+    banner: "from-emerald-200 via-teal-100 to-sky-100",
+    eyebrow: "text-emerald-800",
+    mark: "bg-emerald-500",
+    caption: "bg-emerald-50 text-emerald-900",
+  },
+} as const;
+
 export function CaseStudyView({ study }: { study: CaseStudy }) {
+  const theme = pageTheme[study.slug];
   return (
     <article className="mx-auto w-full max-w-5xl px-5 py-10">
-      <Link href="/" className="text-sm text-stone-500 hover:text-stone-950">
+      <Link href="/" className="text-sm font-medium text-sky-800">
         ← 목록으로
       </Link>
-      <p className="mt-6 text-sm font-medium text-teal-800">{study.eyebrow}</p>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight text-stone-950 sm:text-4xl">
-        {study.title}
-      </h1>
-      <p className="mt-4 max-w-3xl text-base leading-7 text-stone-600 sm:text-lg">{study.summary}</p>
+      <div className={`mt-6 rounded-3xl bg-gradient-to-br ${theme.banner} px-6 py-8 sm:px-8`}>
+        <p className={`text-sm font-medium ${theme.eyebrow}`}>{study.eyebrow}</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-stone-950 sm:text-4xl">
+          {study.title}
+        </h1>
+        <p className="mt-4 max-w-3xl text-base leading-7 text-stone-800 sm:text-lg">{study.summary}</p>
+      </div>
 
-      <dl className="mt-8 grid gap-3 text-sm sm:grid-cols-3">
-        <div className="rounded-2xl border border-stone-200 bg-white p-4">
-          <dt className="text-stone-500">기간</dt>
-          <dd className="mt-1 font-medium text-stone-950">{study.period}</dd>
+      <dl className="mt-6 grid gap-3 text-sm sm:grid-cols-3">
+        <div className="rounded-2xl bg-amber-100 p-4">
+          <dt className="text-amber-800">기간</dt>
+          <dd className="mt-1 font-medium text-amber-950">{study.period}</dd>
         </div>
-        <div className="rounded-2xl border border-stone-200 bg-white p-4">
-          <dt className="text-stone-500">역할</dt>
-          <dd className="mt-1 font-medium text-stone-950">{study.role}</dd>
+        <div className="rounded-2xl bg-sky-100 p-4">
+          <dt className="text-sky-800">역할</dt>
+          <dd className="mt-1 font-medium text-sky-950">{study.role}</dd>
         </div>
-        <div className="rounded-2xl border border-stone-200 bg-white p-4 sm:col-span-1">
-          <dt className="text-stone-500">범위</dt>
-          <dd className="mt-1 font-medium text-stone-950">
+        <div className="rounded-2xl bg-violet-100 p-4">
+          <dt className="text-violet-800">범위</dt>
+          <dd className="mt-1 font-medium text-violet-950">
             {study.slug === "planner" ? "혼자 설계하고 구현" : "화면과 패키징"}
           </dd>
         </div>
@@ -50,9 +68,9 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
         </div>
       ) : null}
 
-      <Section title="문제" paragraphs={study.problem} />
-      <Section title="서비스" paragraphs={study.built} />
-      <Section title="내가 한 일" paragraphs={study.roleDetail} />
+      <Section title="문제" paragraphs={study.problem} mark={theme.mark} />
+      <Section title="서비스" paragraphs={study.built} mark={theme.mark} />
+      <Section title="내가 한 일" paragraphs={study.roleDetail} mark={theme.mark} />
 
       {study.shots.length > 0 ? (
         <section className="mt-10">
@@ -67,7 +85,7 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
                   height={shot.height ?? 844}
                   className="h-auto w-full"
                 />
-                <figcaption className="border-t border-stone-200 px-3 py-2 text-sm text-stone-600">
+                <figcaption className={`px-3 py-2 text-sm font-medium ${theme.caption}`}>
                   {shot.caption}
                 </figcaption>
               </figure>
@@ -124,10 +142,21 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
   );
 }
 
-function Section({ title, paragraphs }: { title: string; paragraphs: string[] }) {
+function Section({
+  title,
+  paragraphs,
+  mark,
+}: {
+  title: string;
+  paragraphs: string[];
+  mark: string;
+}) {
   return (
     <section className="mt-10">
-      <h2 className="text-lg font-semibold text-stone-950">{title}</h2>
+      <h2 className="flex items-center gap-2 text-lg font-semibold text-stone-950">
+        <span className={`size-2.5 rounded-full ${mark}`} />
+        {title}
+      </h2>
       <div className="mt-3 space-y-3 rounded-2xl border border-stone-200 bg-white p-5">
         {paragraphs.map((paragraph) => (
           <p key={paragraph} className="text-base leading-7 text-stone-700">
