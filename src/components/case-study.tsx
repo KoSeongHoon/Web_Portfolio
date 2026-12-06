@@ -68,9 +68,7 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
         </div>
       ) : null}
 
-      <Section title="문제" paragraphs={study.problem} mark={theme.mark} />
       <Section title="서비스" paragraphs={study.built} mark={theme.mark} />
-      <Section title="내가 한 일" paragraphs={study.roleDetail} mark={theme.mark} />
 
       {study.shots.length > 0 ? (
         <section className="mt-10">
@@ -93,6 +91,8 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
           </div>
         </section>
       ) : null}
+
+      <Section title="내가 한 일" paragraphs={study.roleDetail} mark={theme.mark} />
 
       {study.commits ? (
         <section className="mt-10">
@@ -119,6 +119,8 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
           </ol>
         </section>
       ) : null}
+
+      <Section title="문제점 및 개선" paragraphs={study.problem} mark={theme.mark} />
 
       <section className="mt-10">
         <h2 className="text-lg font-semibold text-stone-950">링크</h2>
