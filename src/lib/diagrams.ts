@@ -6,6 +6,20 @@ export type UseCaseItem = {
   label: string;
   detail: string;
   tone: DiagramTone;
+  targets: string[];
+};
+
+export type SystemLink = {
+  from: string;
+  to: string;
+  label: string;
+};
+
+export type FlowLink = {
+  from: string;
+  to: string;
+  dashed?: boolean;
+  label?: string;
 };
 
 export type SystemBox = {
@@ -52,7 +66,9 @@ export type ProjectDiagrams = {
   actorNote: string;
   cases: UseCaseItem[];
   systems: SystemBox[];
+  systemLinks?: SystemLink[];
   archLead: string;
+  flows: FlowLink[];
   layers: ArchLayer[];
   erdLead: string;
   entities: ErdEntity[];
@@ -66,17 +82,29 @@ export const diagrams: Record<CaseStudy["slug"], ProjectDiagrams> = {
     actor: "사용자",
     actorNote: "앱을 쓰는 사람",
     cases: [
-      { label: "캐릭터 검색", detail: "서버와 이름으로 Neople에 조회", tone: "orange" },
-      { label: "플래너에 담기", detail: "검색 결과를 이번 주 목록에 추가", tone: "amber" },
-      { label: "주간 과제 확인", detail: "상급 던전, 레이드, 레기온", tone: "rose" },
-      { label: "모험단 이어서 찾기", detail: "한 캐릭터에서 같은 모험단 조회", tone: "violet" },
-      { label: "기록 남기기", detail: "담은 캐릭터와 클리어를 기기에 저장", tone: "sky" },
+      { label: "캐릭터 검색", detail: "서버와 이름으로 Neople에 조회", tone: "orange", targets: ["Neople API"] },
+      { label: "플래너에 담기", detail: "검색 결과를 이번 주 목록에 추가", tone: "amber", targets: ["SQLite"] },
+      { label: "주간 과제 확인", detail: "상급 던전, 레이드, 레기온", tone: "rose", targets: ["SQLite"] },
+      { label: "모험단 이어서 찾기", detail: "한 캐릭터에서 같은 모험단 조회", tone: "violet", targets: ["Neople API"] },
+      { label: "기록 남기기", detail: "담은 캐릭터와 클리어를 기기에 저장", tone: "sky", targets: ["SQLite"] },
     ],
     systems: [
       { name: "Neople API", note: "캐릭터·타임라인", owner: "external" },
       { name: "SQLite", note: "planner.db, 기기 안", owner: "mine" },
     ],
-    archLead: "화면, 상태, 저장소, 바깥 API를 계층으로 나눴고 네 칸 모두 직접 구현했습니다.",
+    archLead: "위에서 아래로 요청이 내려갑니다. 검색은 API로, 담아 둔 목록은 기기 데이터베이스로 갈라집니다.",
+    flows: [
+      { from: "사용자", to: "검색" },
+      { from: "사용자", to: "홈" },
+      { from: "사용자", to: "플래너" },
+      { from: "검색", to: "검색 VM" },
+      { from: "홈", to: "플래너 VM" },
+      { from: "플래너", to: "플래너 VM" },
+      { from: "검색 VM", to: "CharacterRepository" },
+      { from: "플래너 VM", to: "CharacterRepository" },
+      { from: "CharacterRepository", to: "NeopleApiClient" },
+      { from: "CharacterRepository", to: "DatabaseService" },
+    ],
     layers: [
       {
         rail: "화면",
@@ -162,18 +190,36 @@ export const diagrams: Record<CaseStudy["slug"], ProjectDiagrams> = {
     actor: "사용자",
     actorNote: "웹 또는 안드로이드",
     cases: [
-      { label: "전단지 올리기", detail: "파일 또는 카메라, 마트 선택", tone: "emerald" },
-      { label: "가격 비교 보기", detail: "품목별 소매가, 도매가, 차이", tone: "teal" },
-      { label: "가격 추이 보기", detail: "1개월, 3개월, 6개월 그래프", tone: "sky" },
-      { label: "마트 찾기", detail: "지도 핀과 이름 검색", tone: "violet" },
+      { label: "전단지 올리기", detail: "파일 또는 카메라, 마트 선택", tone: "emerald", targets: ["Gemini", "Spring Boot"] },
+      { label: "가격 비교 보기", detail: "품목별 소매가, 도매가, 차이", tone: "teal", targets: ["KAMIS", "Spring Boot"] },
+      { label: "가격 추이 보기", detail: "1개월, 3개월, 6개월 그래프", tone: "sky", targets: ["KAMIS", "Spring Boot"] },
+      { label: "마트 찾기", detail: "지도 핀과 이름 검색", tone: "violet", targets: ["Spring Boot"] },
     ],
     systems: [
-      { name: "Spring Boot", note: "API, 팀", owner: "team" },
       { name: "Gemini", note: "전단지 인식, 팀", owner: "team" },
       { name: "KAMIS", note: "도매·소매 시세", owner: "external" },
+      { name: "Spring Boot", note: "API, 팀", owner: "team" },
       { name: "PostgreSQL", note: "저장, 팀", owner: "team" },
     ],
-    archLead: "색이 진한 칸이 제가 맡은 화면과 패키징입니다. 흐린 칸은 팀의 서버와 외부 시세입니다.",
+    systemLinks: [{ from: "Spring Boot", to: "PostgreSQL", label: "저장" }],
+    archLead: "진한 칸이 제가 맡은 화면과 패키징입니다. 선은 그 화면이 팀 서버와 시세로 이어지는 길입니다.",
+    flows: [
+      { from: "사용자", to: "웹" },
+      { from: "사용자", to: "Android" },
+      { from: "웹", to: "전단지 업로드" },
+      { from: "웹", to: "분석 결과" },
+      { from: "웹", to: "가격 추이" },
+      { from: "웹", to: "지도 검색" },
+      { from: "전단지 업로드", to: "전단지 분석" },
+      { from: "분석 결과", to: "전단지 분석" },
+      { from: "분석 결과", to: "가격 API" },
+      { from: "가격 추이", to: "가격 API" },
+      { from: "지도 검색", to: "가격 API" },
+      { from: "가격 API", to: "PostgreSQL" },
+      { from: "가격 API", to: "KAMIS" },
+      { from: "전단지 분석", to: "PostgreSQL" },
+      { from: "전단지 분석", to: "Gemini" },
+    ],
     layers: [
       {
         rail: "실행",
