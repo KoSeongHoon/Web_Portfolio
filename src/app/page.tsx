@@ -61,7 +61,7 @@ export default function Home() {
       <section id="work" className="mt-12">
         <div className="flex items-end justify-between gap-4">
           <h2 className="text-lg font-semibold text-stone-950">프로젝트</h2>
-          <p className="text-sm text-stone-600">동작, 맡은 일, 개선</p>
+          <p className="text-sm text-stone-600">동작, 구조, 맡은 일</p>
         </div>
         <div className="mt-4 grid gap-5 md:grid-cols-2">
           {studies.map((study, index) => {

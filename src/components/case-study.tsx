@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ProjectDiagrams } from "@/components/project-diagrams";
 import { TechChips } from "@/components/tech-chips";
 import type { CaseStudy } from "@/lib/content";
 
@@ -91,6 +92,8 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
           </div>
         </section>
       ) : null}
+
+      <ProjectDiagrams slug={study.slug} />
 
       <Section title="내가 한 일" paragraphs={study.roleDetail} mark={theme.mark} />
 
