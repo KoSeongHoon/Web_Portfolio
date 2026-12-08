@@ -3,8 +3,14 @@
 body {
   background-color: #fff8f1;
   background-image:
-    radial-gradient(880px 420px at -8% -10%, #fdba74 0%, transparent 62%),
-    radial-gradient(760px 420px at 108% -12%, #6ee7b7 0%, transparent 58%),
-    radial-gradient(720px 460px at 78% 112%, #93c5fd 0%, transparent 58%);
+    radial-gradient(880px 420px at -8% -10%, #ffedd5 0%, transparent 62%),
+    radial-gradient(760px 420px at 108% -12%, #d1fae5 0%, transparent 58%),
+    radial-gradient(720px 460px at 78% 112%, #dbeafe 0%, transparent 58%);
   background-attachment: fixed;
+}
+
+@media print {
+  .print-url {
+    display: block !important;
+  }
 }

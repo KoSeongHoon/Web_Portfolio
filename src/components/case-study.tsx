@@ -1,10 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ProjectDiagrams } from "@/components/project-diagrams";
+import { ScreenMockup } from "@/components/screen-mockup";
 import { TechChips } from "@/components/tech-chips";
 import type { CaseStudy } from "@/lib/content";
-
-const assetBase = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const pageTheme = {
   planner: {
@@ -74,20 +72,16 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
       {study.shots.length > 0 ? (
         <section className="mt-10">
           <h2 className="text-lg font-semibold text-neutral-950">화면</h2>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <p className="mt-1 text-sm text-stone-500">기기 안에서 위쪽부터 한눈에 보이게 잘라 두었습니다.</p>
+          <div
+            className={`mockup-grid mt-4 grid gap-5 ${
+              study.shotKind === "phone"
+                ? "mockup-phones grid-cols-2 lg:grid-cols-4"
+                : "mockup-browsers grid-cols-1 sm:grid-cols-2"
+            }`}
+          >
             {study.shots.map((shot) => (
-              <figure key={shot.src} className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
-                <Image
-                  src={`${assetBase}${shot.src}`}
-                  alt={shot.alt}
-                  width={shot.width ?? 390}
-                  height={shot.height ?? 844}
-                  className="h-auto w-full"
-                />
-                <figcaption className={`px-3 py-2 text-sm font-medium ${theme.caption}`}>
-                  {shot.caption}
-                </figcaption>
-              </figure>
+              <ScreenMockup key={shot.src} shot={shot} kind={study.shotKind} />
             ))}
           </div>
         </section>
@@ -95,7 +89,7 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
 
       <ProjectDiagrams slug={study.slug} />
 
-      <Section title="내가 한 일" paragraphs={study.roleDetail} mark={theme.mark} />
+      <Section title="기여도" paragraphs={study.roleDetail} mark={theme.mark} />
 
       {study.commits ? (
         <section className="mt-10">
@@ -123,7 +117,7 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
         </section>
       ) : null}
 
-      <Section title="문제점 및 개선" paragraphs={study.problem} mark={theme.mark} />
+      <ImprovementBoard study={study} />
 
       <section className="mt-10">
         <h2 className="text-lg font-semibold text-stone-950">링크</h2>
@@ -138,12 +132,51 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
               >
                 {link.label}
               </a>
+              <p className="print-url mt-1 hidden break-all text-xs text-stone-500">{link.href}</p>
               {link.note ? <p className="mt-1 text-sm text-stone-500">{link.note}</p> : null}
             </li>
           ))}
         </ul>
       </section>
     </article>
+  );
+}
+
+function ImprovementBoard({ study }: { study: CaseStudy }) {
+  const columns = [
+    { key: "issue" as const, title: "문제점", tone: "bg-rose-50 text-rose-950" },
+    { key: "direction" as const, title: "개선방향", tone: "bg-amber-50 text-amber-950" },
+    { key: "result" as const, title: "개선된점", tone: "bg-emerald-50 text-emerald-950" },
+  ];
+  return (
+    <section className="mt-10">
+      <h2 className="flex items-center gap-2 text-lg font-semibold text-stone-950">
+        <span className={`size-2.5 rounded-full ${pageTheme[study.slug].mark}`} />
+        문제와 개선
+      </h2>
+      <div className="mt-3 hidden gap-3 sm:grid sm:grid-cols-3">
+        {columns.map((column) => (
+          <p key={column.title} className={`rounded-xl px-3 py-2 text-sm font-semibold ${column.tone}`}>
+            {column.title}
+          </p>
+        ))}
+      </div>
+      <ol className="mt-3 space-y-3">
+        {study.improvements.map((item, index) => (
+          <li key={item.issue} className="grid gap-3 sm:grid-cols-3">
+            {columns.map((column) => (
+              <div key={column.key} className={`rounded-2xl p-4 ${column.tone}`}>
+                <p className="text-xs font-semibold sm:hidden">{column.title}</p>
+                <p className="mt-1 text-sm leading-6 sm:mt-0">
+                  <span className="mr-1 font-semibold">{index + 1}.</span>
+                  {item[column.key]}
+                </p>
+              </div>
+            ))}
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
 
